@@ -13676,3 +13676,15 @@ index 492a3406347807473411aa6d4a4ff0ba538338e3..76da73f0f1d281140ee41666aabade18
    zh: "中文（简体）",
  };
  
+diff --git a/apps/mobile/vite.config.ts b/apps/mobile/vite.config.ts
+index e2c5e68d4b7d89bc35856f4fe6159feaf7a135ca..bde28eba9b2d7766115a31c62d0c60c8237978e8 100644
+--- a/apps/mobile/vite.config.ts
++++ b/apps/mobile/vite.config.ts
+@@ -4,6 +4,7 @@ import { defineConfig, normalizePath } from "vite-plus";
+ import "vite-plus/test/config";
+ 
+ const reactTests = [
++  "src/i18n/I18nProvider.test.tsx",
+   "src/features/browser/LocalPreviewRouteScreen.test.tsx",
+   "src/features/threads/LinkedThreadSheet.test.tsx",
+   "src/features/workflows/WorkflowStepCard.test.tsx",
