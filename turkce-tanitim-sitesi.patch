@@ -1,0 +1,234 @@
+diff --git a/apps/marketing/src/i18n/i18n.test.ts b/apps/marketing/src/i18n/i18n.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..8377f99a75fc24d251d1da7995cc277a02cfc57a
+--- /dev/null
++++ b/apps/marketing/src/i18n/i18n.test.ts
+@@ -0,0 +1,83 @@
++import { expect, it } from "vite-plus/test";
++
++import { en } from "./en";
++import { messagesFor } from "./index";
++import {
++  fillTemplate,
++  isLocalizedPath,
++  localeInfo,
++  localeStaticPaths,
++  localizedHref,
++  templateParts,
++} from "./locales";
++import { tr } from "./tr";
++
++function catalogShape(value: unknown): unknown {
++  if (typeof value === "string" && value.trim()) {
++    return {
++      placeholders: templateParts(value)
++        .flatMap((part) => (typeof part === "string" ? [] : [part.key]))
++        .sort(),
++    };
++  }
++  if (Array.isArray(value)) return value.map(catalogShape);
++  if (value && typeof value === "object") {
++    return Object.fromEntries(
++      Object.entries(value).map(([key, child]) => [key, catalogShape(child)]),
++    );
++  }
++  return value;
++}
++
++it("offers Türkçe and generates its localized marketing routes", () => {
++  expect(localeInfo("tr")).toEqual({ code: "tr", path: "tr", name: "Türkçe" });
++  expect(localeStaticPaths()).toContainEqual({ params: { locale: "tr" }, props: { locale: "tr" } });
++  expect(localizedHref("tr", "/")).toBe("/tr");
++  expect(localizedHref("tr", "/download")).toBe("/tr/download");
++});
++
++it("preserves the page when switching from Turkish to English", () => {
++  expect(localeStaticPaths()).toContainEqual({
++    params: { locale: undefined },
++    props: { locale: "en" },
++  });
++  expect(localizedHref("en", "/")).toBe("/");
++  expect(localizedHref("en", "/download")).toBe("/download");
++  expect(isLocalizedPath("/")).toBe(true);
++  expect(isLocalizedPath("/download")).toBe(true);
++  expect(isLocalizedPath("/privacy-policy")).toBe(false);
++});
++
++it("splits Turkish ARM download links without losing a missing placeholder", () => {
++  const { armNote } = messagesFor("tr").download;
++  expect(templateParts(armNote)).toEqual([
++    "ARM mı kullanıyorsunuz? arm64 ",
++    { key: "deb" },
++    " veya ",
++    { key: "appimage" },
++    " dosyasını indirin.",
++  ]);
++  expect(fillTemplate(armNote, { deb: ".deb" })).toBe(
++    "ARM mı kullanıyorsunuz? arm64 .deb veya {appimage} dosyasını indirin.",
++  );
++});
++
++it("loads the Turkish catalog with matching fields and placeholders", () => {
++  const messages = messagesFor("tr");
++
++  expect(messages).toBe(tr);
++  expect(catalogShape(messages)).toEqual(catalogShape(en));
++});
++
++it("places the star count inside the Turkish navigation and accessibility labels", () => {
++  const messages = messagesFor("tr");
++
++  expect(templateParts(messages.layout.githubStars)).toEqual([
++    "GitHub'da ",
++    { key: "stars" },
++    " yıldız",
++  ]);
++  expect(fillTemplate(messages.layout.starsLabel, { stars: "42.567" })).toBe(
++    "GitHub'da T3 Code'a yıldız verin. Şu anda 42.567 yıldızı var.",
++  );
++});
+diff --git a/apps/marketing/src/i18n/index.ts b/apps/marketing/src/i18n/index.ts
+index deed51721a9eee91fde489cf29898d6c0cac741c..2b2e110eac1cc09209515ce18752cb8abd419431 100644
+--- a/apps/marketing/src/i18n/index.ts
++++ b/apps/marketing/src/i18n/index.ts
+@@ -8,6 +8,7 @@ import { pl } from "./pl";
+ import type { Locale } from "./locales";
+ import { ptBR } from "./pt-BR";
+ import { ru } from "./ru";
++import { tr } from "./tr";
+ import { zh } from "./zh";
+ 
+ const MESSAGES: Record<Locale, Messages> = {
+@@ -21,6 +22,7 @@ const MESSAGES: Record<Locale, Messages> = {
+   ko,
+   pl,
+   ru,
++  tr,
+ };
+ 
+ export const messagesFor = (locale: Locale): Messages => MESSAGES[locale];
+diff --git a/apps/marketing/src/i18n/locales.ts b/apps/marketing/src/i18n/locales.ts
+index ceddb34e9597ff38cd81ed21a3a88ec826f6fdce..5b276290743f4eb797595a1b69a3d9504a362bd3 100644
+--- a/apps/marketing/src/i18n/locales.ts
++++ b/apps/marketing/src/i18n/locales.ts
+@@ -12,6 +12,7 @@ export const LOCALES = [
+   { code: "ko", path: "ko", name: "한국어" },
+   { code: "pl", path: "pl", name: "Polski" },
+   { code: "ru", path: "ru", name: "Русский" },
++  { code: "tr", path: "tr", name: "Türkçe" },
+ ] as const;
+ 
+ export type Locale = (typeof LOCALES)[number]["code"];
+diff --git a/apps/marketing/src/i18n/tr.ts b/apps/marketing/src/i18n/tr.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..79bf44db7ee212e5eb6ca6a3c7e21c2f46c50219
+--- /dev/null
++++ b/apps/marketing/src/i18n/tr.ts
+@@ -0,0 +1,107 @@
++// Turkish. Same shape as `en` (see `Messages`). `{name}` placeholders survive translation.
++import type { Messages } from "./en";
++
++export const tr: Messages = {
++  layout: {
++    defaultTitle: "T3 Code",
++    defaultDescription: "T3 Code. Kodlama ajanları için açık kaynaklı kontrol merkezi.",
++    socialImageAlt:
++      "T3 Code, Claude Code, Codex, OpenCode, Grok Build ve Antigravity gibi kodlama ajanları için açık kaynaklı bir kontrol merkezi.",
++    homeLabel: "T3 Code ana sayfası",
++    download: "İndir",
++    starsLabel: "GitHub'da T3 Code'a yıldız verin. Şu anda {stars} yıldızı var.",
++    githubStars: "GitHub'da {stars} yıldız",
++    language: "Dil",
++    mitLicensed: "MIT lisanslı",
++    iosApp: "iOS uygulaması",
++    androidApp: "Android uygulaması",
++    terms: "Koşullar",
++    privacy: "Gizlilik",
++    security: "Güvenlik",
++  },
++  home: {
++    title: "T3 Code | Kodlama ajanları için açık kaynaklı kontrol merkezi",
++    description: "T3 Code. Kodlama ajanları için açık kaynaklı kontrol merkezi.",
++    heroTitle: ["Kodlama ajanları için", "açık kaynaklı", "kontrol merkezi."],
++    heroSub:
++      "Claude Code, Codex, Antigravity, OpenCode ve Grok Build araçlarını tek bir yerden yönetin. Mevcut aboneliğinizi kullanın. İsterseniz projenin tamamını fork'layın.",
++    downloadForMac: "macOS için indir",
++    downloadForWindows: "Windows için indir",
++    downloadForLinux: "Linux için indir",
++    downloadForIos: "iOS için indir",
++    downloadForAndroid: "Android için indir",
++    sourceLink: "Kodumuzu çalın (yasal olarak)",
++    alsoOnPhone: "Telefonunuzda da:",
++    screenshotAlt:
++      "Tek bir oturumda Claude, Codex, Muse ve Gemini alt ajanlarını çalıştıran T3 Code",
++    endorsementsTitle: "{users} geliştiriciden fazlası bize katlanıyor",
++    endorsementsSub: "Hatta bazıları hakkımızda tweet bile attı.",
++    endorsementsLabel: "Geliştirici yorumları",
++    readPost: "{handle} kullanıcısının X'teki gönderisini okuyun",
++    harnessTitle: "Mevcut aboneliğinizi kullanın",
++    harnessBody:
++      "T3 Code token satmaz. Claude Code, Codex, Antigravity, OpenCode veya Grok Build hesabınızı bağlayın. T3 Code ajanları yönetirken siz kendi aboneliğinizi kullanmaya devam edersiniz.",
++    googleSignIn: "Google ile oturum açma",
++    harnessPoints: [
++      "API anahtarı satmıyoruz, ek kota koymuyoruz.",
++      "Oturumun ortasında model değiştirin.",
++      "Her hafta yeni ajan desteği geliyor.",
++    ],
++    gitVisualLabel:
++      "T3 Code Git iş akışının çizimi: bir diff'i inceleyin, değişiklikleri commit edip push yapın ve bir pull request açın.",
++    prReady: "Hazır",
++    prCommits: "3 commit",
++    viewDiff: "Diff'i görüntüle",
++    openPullRequest: "Pull request aç",
++    commitPush: "Commit et ve push yap",
++    gitTitle: "Commit, push ve PR için tek düğme.",
++    gitBody:
++      "Her ajan oturumu kendi dalında çalışır. Sonuçtan memnun kaldığınızda tek tıkla GitHub'da PR açın. Başlık, açıklama ve değişiklik günlüğü otomatik hazırlanır. Terminalle uğraşmanız gerekmez.",
++    gitPoints: [
++      "Otomatik oluşturulan PR başlıkları ve açıklamaları",
++      "Push yapmadan önce değişiklikleri satır satır inceleyin",
++      "Taslak PR açın, PR'ları birbirine bağlayın veya mevcut PR'ları güncelleyin",
++      "Mevcut GitHub kimlik doğrulamanızla çalışır",
++    ],
++    openTitle: "Beğenmediğiniz bir şey mi var? Projeyi fork'layın.",
++    openPoints: [
++      { lead: "Arayüzü değiştirin.", rest: "Her ekranı kendi zevkinize göre yeniden tasarlayın." },
++      {
++        lead: "Bir ajan ekleyin.",
++        rest: "Kendi araçlarınızı, modellerinizi ve akışlarınızı bağlayın.",
++      },
++      {
++        lead: "Kendi sürümünüzü yayımlayın.",
++        rest: "Kendi sunucunuzda barındırın veya kendi ürününüz olarak dağıtın.",
++      },
++    ],
++    stars: "{stars} yıldız",
++    forkOnGithub: "GitHub'da fork'layın",
++    browseSource: "Kaynak koda göz atın",
++    ctaTitle: "Ajanlarınız bir terminalden daha iyisini hak ediyor.",
++    ctaSub:
++      "T3 Code ücretsiz, açık kaynaklı ve hızlı. Uygulamayı kurun, abonesi olduğunuz kodlama aracını bağlayın ve bırakın ajanlarınız işe koyulsun.",
++    otherPlatforms: "Diğer platformlar",
++  },
++  download: {
++    title: "T3 Code'u macOS, Windows ve Linux için indirin | T3 Code",
++    description:
++      "Resmî T3 Code masaüstü uygulamasını macOS, Windows veya Linux için indirin ya da iOS ve Android uygulamalarını edinin. Tek resmî indirme sitesi t3.codes'tur.",
++    breadcrumb: "İndir",
++    heading: "T3 Code'u indirin",
++    channelLabel: "Sürüm kanalı",
++    stable: "Kararlı",
++    nightly: "Nightly",
++    intelNote: "Intel Mac mi kullanıyorsunuz? {link}.",
++    intelLink: "x64 derlemesini indirin",
++    armNote: "ARM mı kullanıyorsunuz? arm64 {deb} veya {appimage} dosyasını indirin.",
++    mobile: "Mobil",
++    iphoneIpad: "iPhone ve iPad",
++    terminal: "Terminal",
++    tryOnce: "Ya da yüklemeden bir kez deneyin:",
++    allBuilds: "Tüm derlemeler için {link} bağlantısını izleyin.",
++    releasesPage: "GitHub'daki sürümler sayfası",
++    builtAgo: "{age} derlendi",
++    releasesFallback: "Sürümler",
++  },
++};
