@@ -48,6 +48,7 @@ export interface WidgetLimitAccount {
 }
 
 export interface SubscriptionUsageSnapshot {
+  locale?: string;
   theme?: WidgetTheme;
   url?: string;
   text?: SubscriptionUsageText;
@@ -107,17 +108,21 @@ function accountName(account: LimitAccount, resolve: MessageResolver) {
   return `${local[0] ?? ""}${domain[0] ?? ""}`.toUpperCase();
 }
 
-function clockLabel(at: number, from: number) {
+function clockLabel(at: number, from: number, locale?: string) {
   const time = { hour: "numeric", minute: "2-digit" } as const;
   if (new Date(at).toDateString() === new Date(from).toDateString())
-    return new Date(at).toLocaleTimeString(undefined, time);
+    return new Date(at).toLocaleTimeString(locale, time);
   return new Date(at).toLocaleString(
-    undefined,
+    locale,
     at - from < 6 * 86_400_000 ? { weekday: "short", ...time } : { month: "short", day: "numeric" },
   );
 }
 
-function widgetAccounts(window: LimitPoolWindow, resolve: MessageResolver): WidgetLimitAccount[] {
+function widgetAccounts(
+  window: LimitPoolWindow,
+  resolve: MessageResolver,
+  locale?: string,
+): WidgetLimitAccount[] {
   const bases = window.columns.map((column) => accountName(column.account, resolve));
   // Redacted initials can collide, and the widget keys segments by name.
   const taken = new Set(bases);
@@ -146,7 +151,7 @@ function widgetAccounts(window: LimitPoolWindow, resolve: MessageResolver): Widg
       refill: reset ? column.refillPercent : 0,
       ...(reset && {
         resetsAt,
-        reset: clockLabel(resetsAt, checkedAt),
+        reset: clockLabel(resetsAt, checkedAt, locale),
       }),
       ...(column.window.windowDurationMins && {
         durationMs: column.window.windowDurationMins * 60_000,
@@ -159,8 +164,8 @@ function widgetAccounts(window: LimitPoolWindow, resolve: MessageResolver): Widg
 const isUpcoming = (reset: LimitPoolWindow["resets"][number]) =>
   reset.at > Date.parse(reset.member.account.limits.checkedAt);
 
-const resetTime = (at: number) =>
-  new Date(at).toLocaleString(undefined, {
+const resetTime = (at: number, locale?: string) =>
+  new Date(at).toLocaleString(locale, {
     month: "short",
     day: "numeric",
     hour: "numeric",
@@ -211,12 +216,26 @@ function subscriptionUsageText(
   };
 }
 
+function widgetWindowLabel(label: string, resolve: MessageResolver): string {
+  switch (label) {
+    case "Session":
+      return resolve(msg("Session"));
+    case "Weekly":
+      return resolve(msg("Weekly"));
+    case "Monthly":
+      return resolve(msg("Monthly"));
+    default:
+      return label;
+  }
+}
+
 function subscriptionUsageProps(
   accounts: readonly LimitAccount[],
   now: number,
   configuredDrivers: ReadonlySet<string>,
   maxWindowsPerProvider: number,
   resolve: MessageResolver,
+  locale?: string,
 ): SubscriptionUsageSnapshot {
   const pools = collectLimitPools(accounts, now);
   const checked = accounts
@@ -285,14 +304,14 @@ function subscriptionUsageProps(
           windows: fresh
             ? selectedWindows.map((window) => ({
                 kind: window.kind,
-                label: window.label,
+                label: widgetWindowLabel(window.label, resolve),
                 remaining: Math.round(window.remainingPercent),
                 reset: window.resets[0]
                   ? isUpcoming(window.resets[0])
-                    ? resolve(msg`Next reset ${{ time: resetTime(window.resets[0].at) }}`)
-                    : resolve(msg`Reset ${{ time: resetTime(window.resets[0].at) }}`)
+                    ? resolve(msg`Next reset ${{ time: resetTime(window.resets[0].at, locale) }}`)
+                    : resolve(msg`Reset ${{ time: resetTime(window.resets[0].at, locale) }}`)
                   : resolve(msg("Reset time unavailable")),
-                accounts: widgetAccounts(window, resolve),
+                accounts: widgetAccounts(window, resolve, locale),
               }))
             : [],
         };
@@ -305,6 +324,7 @@ export function buildSubscriptionUsageSnapshot(
   url: string,
   maxWindowsPerProvider = 6,
   resolve: MessageResolver = m,
+  locale?: string,
 ): SubscriptionUsageSnapshot {
   const configuredDrivers = new Set(
     [...presentations.values()].flatMap((presentation) =>
@@ -325,10 +345,12 @@ export function buildSubscriptionUsageSnapshot(
     configuredDrivers,
     maxWindowsPerProvider,
     resolve,
+    locale,
   );
   return {
     ...props,
     url,
+    ...(locale && { locale }),
     // The Android widget counts hidden rows across providers, a note row included.
     text: subscriptionUsageText(
       resolve,
