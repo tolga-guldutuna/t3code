@@ -101,7 +101,7 @@
   "adfbaeb670de7c00": "Taslaklar bu oturumda tutuluyor ancak bu cihaza kaydedilemedi.",
   "fc1c573f44c6329b": "Oturum başlatılamadı.",
   "09c44e6aaef78c23": "Pull request dalına geçilemedi.",
-  "370aa14a5261f671": "Pull request çalışma ağacında yerel değişiklikler olduğu için dalın son commit’ine güncellenemedi. Yeniden denemeden önce yerel değişiklikleri çözün.",
+  "370aa14a5261f671": "Pull request worktree’sinde yerel değişiklikler olduğu için dalın son commit’ine güncellenemedi. Yeniden denemeden önce yerel değişiklikleri çözün.",
   "bbc3826324ee9807": "Sıradaki bir mesaj boş bırakılamaz.",
   "38e12614234123c2": "Mesaj işlenmeye başlamış olabilir. Düzenlediğiniz metin hâlâ mesaj alanında.",
   "49413c094f376c9d": "Bu ortam kullanımı raporlayamadı.",
@@ -189,7 +189,7 @@
   "b7d2b3e87fd73e81": ["%", ["remaining"], " kaldı"],
   "a26f876cc8f667d8": [["window"], " · %", ["remaining"], " kaldı"],
   "5e206ced69aaa900": "kaldı",
-  "8ad66136ad90dd4a": "Sınır yok",
+  "8ad66136ad90dd4a": "Bilgi yok",
   "f3eaa973466fdb02": [["app"], " uygulamasını açın"],
   "f26da703ea1d3843": "Abonelik sınırı bilgisi yok.",
   "37666f923f5c0a7b": ["Son güncelleme: ", ["time"]],
@@ -620,7 +620,7 @@
   "0f504cbe523e5f00": "Sorun çözülene kadar",
   "51bc0e376d49308f": "1 saat",
   "e1196451c6b504c9": "Yarın",
-  "c153f5c952ec25fd": [["count"], " makine ilgilenilmesini gerektiriyor"],
+  "c153f5c952ec25fd": [["count"], " makinede ilgilenmeniz gereken bir sorun var"],
   "dbf65348c52b51c2": [["count"], " makinede bellek azaldı"],
   "a7bebb258ce00a08": [["count"], " makinede disk alanı tükenmek üzere"],
   "363c45212a7c270b": [["count"], " makine aşırı yük altında"],
@@ -631,11 +631,11 @@
   "d931ea4a823c5243": "Makine aşırı yük altında",
   "20de429f218cecde": [["name"], " aşırı yük altında"],
   "cc68f10e6c5a1150": "Sistem bellek boşaltırken ajanlar beklemeye devam eder ve yanıt vermeyi durdurabilir. En çok bellek kullanan ajanı durdurmak diğerlerine yardımcı olur.",
-  "86bfd4007360f1b2": "Disk dolduğunda ajanlar çalışamaz. Artık ihtiyacınız olmayan worktree’lerini kaldırın.",
+  "86bfd4007360f1b2": "Disk dolduğunda ajanlar çalışamaz. Artık ihtiyacınız olmayan worktree’leri kaldırın.",
   "54088d2b7b56b87b": [
     "T3 Code'un verilerini ve worktree’lerini tuttuğu yerde ",
     ["free"],
-    " boş alan kaldı. Disk dolduğunda ajanlar çalışamaz. Artık ihtiyacınız olmayan worktree’lerini kaldırın."
+    " boş alan kaldı. Disk dolduğunda ajanlar çalışamaz. Artık ihtiyacınız olmayan worktree’leri kaldırın."
   ],
   "79c1175191d93fb9": "İşlemler çoğunlukla CPU'nun boşalmasını beklediğinden ajanlar ve derlemeler yavaş çalışıyor.",
   "a6932d527b6e3772": "İşlemler çoğunlukla disk okuma ve yazma işlemlerini beklediğinden ajanlar yavaş çalışıyor.",
@@ -768,7 +768,7 @@
   "b5c3f1ccd2e94ddb": "Siz:",
   "94b8ad6efba40687": "Ajan:",
   "3b5b5a99c61ce092": "Erteleme kaldırıldı",
-  "feb74aaaa671c005": "Erteleme süresi doldu. Başka bir zaman seçin.",
+  "feb74aaaa671c005": "Seçtiğiniz erteleme zamanı geçti. Başka bir zaman seçin.",
   "ac0e7f48d9a9bd7e": "Ertele",
   "b457763e63509c34": [["title"], " oturumunun ne zamana kadar erteleneceğini seçin"],
   "d49a2e7210b8429e": "Arşivle",
@@ -845,7 +845,7 @@
   "ba3fa151a0d1cbad": "Eski yorumları yükle",
   "0973e04154d07e98": "Burada henüz bir etkinlik yok.",
   "76a4114404a71d1e": "Birisi",
-  "8766d8fd086c8040": "Sorun ayrıntıları",
+  "8766d8fd086c8040": "Issue ayrıntıları",
   "57ef2ee5f9ac77d8": "Eski yorumlar okunamadı.",
   "b1be806dc7b23b2f": "Bu issue yüklenemedi",
   "aebdcc0ed8a1d53c": [
@@ -1019,7 +1019,7 @@
   "2722434ea4c58f16": "Klonlama yeniden denenemedi",
   "ee5d3169444bf0f9": "Proje kaldırılamadı",
   "68b22e747355ffc4": [["name"], " klonlanıyor"],
-  "870b48c4ace8376f": [["name"], " klonlanmaktan vazgeçildi"],
+  "870b48c4ace8376f": [["name"], " klonlama işlemi iptal edildi"],
   "0d56a11efaf66ce6": [["name"], " klonlanamadı"],
   "006696ad3b4cd3fd": "Projeyi kaldır",
   "a788b88c997a29aa": "Git kullanılamıyor",
@@ -1161,7 +1161,7 @@
     ],
     " yeniden aç"
   ],
-  "1e849a5eb5bbdb8f": "Dalını güncelle",
+  "1e849a5eb5bbdb8f": "Dalı güncelle",
   "407cf5c07f44ac11": "Otomatik birleştirmeyi etkinleştir",
   "817b8840be530998": "Otomatik birleştirmeyi devre dışı bırak",
   "b2e735d5d514823d": [
@@ -1203,7 +1203,7 @@
         "other": "pull request"
       }
     ],
-    " değişiklikler birleştirilmeden kapatılsın mı?"
+    ", değişiklikleri birleştirilmeden kapatılsın mı?"
   ],
   "353cf4b9aaab5043": "Soru sor",
   "fff08167428f5fd4": [
@@ -1233,7 +1233,7 @@
     ],
     " izle"
   ],
-  "dfc9f338565bb61e": "Oturum açılamadı",
+  "dfc9f338565bb61e": "Oturum başlatılamadı",
   "fe6ad98320d4b7bf": [
     "Bu ",
     [
@@ -1513,7 +1513,7 @@
     " ile güncelle"
   ],
   "6121a350c9f27859": "Birleştirmek için yeniden bağlanın.",
-  "07f72dac46253206": "Bu ortam yığınları görüntüleyebilir ancak birleştiremez.",
+  "07f72dac46253206": "Bu ortam dal zincirlerini görüntüleyebilir ancak birleştiremez.",
   "4933250bfa58a326": "Birleştirmeden önce dal zincirini yenileyin.",
   "39a66c878b4e7a04": "Hangi katmanların dal zincirinde olduğu doğrulanamadı. Birleştirmeden önce dal zincirini yenileyin.",
   "6b9d2b7e175ebfa0": "Dal zincirine dahil olup olmadığı denetleniyor…",
@@ -1686,7 +1686,7 @@
   "0c3d9c3a59106e4d": [
     "Temel: ",
     ["base"],
-    ". İncelemek veya yığını o katmana kadar birleştirmek için bir katman açın."
+    ". İncelemek veya dal zincirini o katmana kadar birleştirmek için bir katman açın."
   ],
   "aab252b6f21fd9e3": "Düzenle",
   "c269e209043238c5": "Daha fazlasını göster",
@@ -1800,7 +1800,7 @@
   "6cc017d9a8cb9ab3": "Squash ederek birleştir",
   "14a799ffe5d53894": "Merge commit oluştur",
   "04d5b11def8ab0fe": "Rebase ederek birleştir",
-  "861dd46ff249853c": "Hızlı ileri alarak birleştir",
+  "861dd46ff249853c": "Fast-forward ile birleştir",
   "9437e95c405d5f5b": [
     "Bu ",
     [
@@ -1969,14 +1969,14 @@
     ],
     " eylemleri"
   ],
-  "536afa69113b3cdc": "PR'ler incelememi bekliyor",
+  "536afa69113b3cdc": "İncelememi bekleyen PR'ler",
   "263bd7018f7790f3": "Bir ortamın pull request'lerine göz atmak için o ortamı Ayarlar'dan ekleyin.",
   "d289eb0bd431a35a": "Bu cihazda kayıtlı olmayan pull request'leri yüklemek için yeniden bağlanın.",
   "cbfec98cfb7088bb": "Pull request'ler yüklenemedi",
   "76f19bbff9d34c06": "Eşleşen pull request yok",
   "d8d33036a2394ac1": "Seçili ortamların projelerindeki pull request'ler burada görünür.",
   "41cad1acff9b5f6e": ["Arayın veya ", ["example"]],
-  "5b773c314d28d6ea": "Yığın yüklenemedi.",
+  "5b773c314d28d6ea": "Dal zinciri yüklenemedi.",
   "936d9a0e60f04dcf": [
     "Bu ",
     [
@@ -2126,7 +2126,7 @@
   "4638e55382990dda": [["range"], " için yorum yap"],
   "1a81ba3d88b688b6": "Aralık sonunu seç",
   "73e8b461a9d43596": "Genişlet",
-  "59d42c3ba8e138fb": "Fark",
+  "59d42c3ba8e138fb": "Diff",
   "2db0c95613f59c24": "Uygulama",
   "8e6c40ede6a0d64d": [
     "NitroUI ile geliştirilen Android için ",
@@ -2185,7 +2185,7 @@
   "02a6498aa557646c": "Başlangıç çökmesi yok",
   "551565c1486bab13": "Son 7 günde açılış sırasında uygulamayı çökerten bir sorun olmadı.",
   "21909c9df33e218b": "Eylemler",
-  "45ec6d84fb794278": "Raporu bir GitHub sorun kaydına yapıştırın veya paylaşın. Rapor, uygulama sürümünü, JavaScript hata mesajını ve bileşen yığınını içerir. Hata mesajlarında uygulamadaki değerler yer alabilir. Paylaşmadan önce raporu gözden geçirin.",
+  "45ec6d84fb794278": "Raporu bir GitHub issue'suna yapıştırın veya paylaşın. Rapor, uygulama sürümünü, JavaScript hata mesajını ve bileşen yığınını içerir. Hata mesajlarında uygulamadaki değerler yer alabilir. Paylaşmadan önce raporu gözden geçirin.",
   "f0f10661820bdfea": "Kopyalandı",
   "b2f86b4d505ef0ab": "Çökme raporunu kopyala",
   "6aadf8f63ee2f29a": "Çökme raporunu paylaş",
@@ -2257,8 +2257,8 @@
   "da15b6249d6f5e8c": [["title"], " başlıklı oturumu arşivden çıkar"],
   "3f60320bf9dc8087": "Sil",
   "bf9237df788d3b3c": "Arşivlenme tarihine göre sırala",
-  "d17f0d32825215a6": "En yeniden başla",
-  "fec209115d4b4c5c": "En eskiden başla",
+  "d17f0d32825215a6": "Önce en yeni",
+  "fec209115d4b4c5c": "Önce en eski",
   "a1cf50ddc345b7f3": "Arşivlenmiş oturumlarda ara",
   "e154e0a9b4ab10a2": "Bazı arşivler yüklenemedi",
   "92d9cb431bc349b7": "Arşiv yükleniyor...",
@@ -2276,7 +2276,7 @@
   "14e2cedff2cdec36": [["provider"], " hesabı kaydedilemedi."],
   "2b2a670d42a82cb0": "Kapalı",
   "2c5ad3233c3687d6": "Oturum açıldı",
-  "2da10feda785e931": "Oturum açılmadı",
+  "2da10feda785e931": "Oturum açık değil",
   "0ff2465b58b32b0c": "Yüklü değil",
   "9b8cb359d2026cd5": [["account"], " kaldırılsın mı?"],
   "bf97ec2bcc7c633a": [
@@ -2422,7 +2422,7 @@
   "1c1929d5704758d3": "Bağlı ortamlar",
   "c7bf5f50c9f01bd4": "Bu makinedeki ajanların diğer makinelerinizde, diğer makinelerdeki ajanların da bu makinede çalışmasına izin verin. Bu ayarı her makine için ayrı ayrı açın. Ayar kapalıyken bağlantı üzerinden yeni görev başlatılmaz. Devam eden görevler tamamlanır.",
   "eaa192350a5a77de": "Hızlı worktree oluşturma",
-  "852caba091be79ab": "Mac'te yeni worktree’lerini, her dosyayı yeniden yazmak yerine T3 ana klasöründe önbelleğe alınmış bir çalışma kopyasından oluşturun. Bu mümkün olmadığında Git'in normal checkout yöntemini kullanır. Kapatıldığında önbellek silinir.",
+  "852caba091be79ab": "Mac'te yeni worktree’leri, her dosyayı yeniden yazmak yerine T3 ana klasöründe önbelleğe alınmış bir çalışma kopyasından oluşturun. Bu mümkün olmadığında Git'in normal checkout yöntemini kullanır. Kapatıldığında önbellek silinir.",
   "6bcab932555ed08c": "Raporlar T3 ekibine gider. Bir rapor istediğinizde önce son turların özetini içeren bir kart görürsünüz. İlgili turların mesajlarını da rapora eklemek için karttaki “Konuşmayı ekle” seçeneğini açın.",
   "e16a9dad2a2b646f": "Beta özelliklerini denemek için bir ortam bağlayın.",
   "115808deb6cce3ae": "Beta: Ajan geri bildirimi",
@@ -2443,7 +2443,7 @@
     " gerekir."
   ],
   "1524b16882194d73": [
-    "Aktarıcının bu cihaza bildirim gönderebilmesi için ",
+    "Aktarma sunucusunun bu cihaza bildirim gönderebilmesi için ",
     ["product"],
     " gerekir."
   ],
@@ -2616,7 +2616,7 @@
   "34eb59d0956c8bd9": "Webhook ile",
   "4ca0309557e3e88e": ["Tek sefer, ", ["date"], " saat ", ["time"]],
   "d233ff3336e524e0": [["days"], " günü ", ["time"], " saatinde"],
-  "40a6e4f62efd2581": [["days"], " günü ", ["time"], " saatinde ", ["zone"]],
+  "40a6e4f62efd2581": [["days"], " günü saat ", ["time"], " ", ["zone"]],
   "652b56316179c8ac": "Her hafta",
   "dfa48ee9d2d04b19": [
     [
@@ -2726,7 +2726,7 @@
   "e0aa6fd386bfdbbc": "Her çalıştırmada yeni oturum",
   "8ff45796457632f4": [["id"], " oturumu"],
   "5d6900d755d9f5f0": "Önce bir zamanlanmış görev formu açın.",
-  "d29e9f753448b92b": "Temel dalı getirir ve çalışma ağacını uzak dalın güncel sürümünden başlatır.",
+  "d29e9f753448b92b": "Temel dalı getirir ve worktree’yi uzak dalın güncel sürümünden başlatır.",
   "1d682d16a7fd7437": "Bu proje artık kullanılamıyor.",
   "715e17fded39a77a": "Dal bulunamadı",
   "1a1bbef01a4c2aaf": "Hedef",
@@ -2752,7 +2752,7 @@
   "151c342d587d346a": "Bu görev artık mevcut değil.",
   "acd51e3666266cfb": "Model seç",
   "a24d19fb446705f6": "Kullanılabilir model yok",
-  "cc10e21581cfcf1b": "Geçersiz yaş sınırı",
+  "cc10e21581cfcf1b": "Geçersiz azami bekleme süresi",
   "7e3fe38a53ce718a": [
     "1 ile ",
     ["max"],
@@ -2852,13 +2852,13 @@
   "a468edf0dfec5d4a": "Görev yalnızca istek tüm filtrelere uyduğunda çalışır. Diğer istekler “filtrelendi” olarak kaydedilir. “Şunlardan biri” karşılaştırmasındaki değerleri virgülle ayırın. Değerler virgül içeremez.",
   "ad3fe30b154b130f": "Oturumlar",
   "d539069ef50b4453": "Kaynak kod yönetimi ve issue’lar",
-  "643ce90b70e3e880": "Worktree’leri",
+  "643ce90b70e3e880": "Worktree’ler",
   "bc8eac5a8919c85d": "Bakım",
   "e6535d88f90039cc": "Devral",
   "750644884d474a34": "Deponun t3.json ayarını kullan. Ayar yoksa mevcut çalışma kopyasını kullan.",
   "5d846b3658d199c0": "Yeni oturumları mevcut çalışma alanında başlat.",
   "8026905e4e0749c4": "Her yeni oturuma ayrı bir çalışma kopyası ver.",
-  "112aa42155af0019": "Komutları çalıştırmadan veya dosyaları değiştirmeden önce sorun.",
+  "112aa42155af0019": "Komutlardan ve dosya değişikliklerinden önce sor.",
   "3f046b9e4db36b46": "Düzenlemeleri otomatik onayla, diğer işlemler için sor.",
   "9fcf43f2644e7fe9": "Desteklenen sağlayıcılar rutin işlemleri onaylar; diğer sağlayıcılar yine sorar.",
   "6420d1b544e25bc0": "Komutlara ve düzenlemelere sormadan izin ver.",
@@ -3362,7 +3362,7 @@
   "e1c627a9c7f04ca6": "Bu ortamda kayıtlı API anahtarını kullanır. Model seçimi yalnızca bu cihaz için geçerlidir.",
   "5b2c6347bde9c5e5": [
     ["environment"],
-    " ortamında dikte erişimi olan herkes bu anahtarla ücretlendirme yapabilir."
+    " ortamında dikte erişimi olan herkes bu anahtara ücret yansıtabilir."
   ],
   "579abfc32239c8ee": [
     ["environment"],
@@ -3724,7 +3724,7 @@
   "3b22f02b2bbd49c2": "Geçerli turdan sonra çalıştır",
   "6522a7e905640488": "Ajanın yaptığı işi durdur",
   "80169c716c793021": "Turu bu mesajla baştan başlat",
-  "1c536540feb64924": "Sıradaki mesajı güncelle",
+  "1c536540feb64924": "Kuyruktaki mesajı güncelle",
   "9ee59ea32d0005e8": "Çalışıyor",
   "f138564b2bda6c10": "Bekliyor",
   "63cba75f47f3e20a": "Boşta",
@@ -4200,8 +4200,8 @@
       "count",
       "plural",
       {
-        "one": ["sıraya alındı; ", ["count"], " kişi önde"],
-        "other": ["sıraya alındı; ", ["count"], " kişi önde"]
+        "one": ["sıraya alındı; önünde ", ["count"], " çalıştırma var"],
+        "other": ["sıraya alındı; önünde ", ["count"], " çalıştırma var"]
       }
     ]
   ],
@@ -4242,7 +4242,7 @@
     ]
   ],
   "555e3c912448961b": "Bağlam",
-  "809ad4bcb44ffae0": "Rehberi yeniden yaz",
+  "809ad4bcb44ffae0": "Kılavuzu yeniden yaz",
   "adcd37a924a1963c": "Turu başlat",
   "b4c1ea2f33787ddd": "Değerlendirilmesi gereken bir ödünleşim",
   "77e43456845c79a6": "Kontrol edilmesi gereken bir sözleşme",
@@ -4274,7 +4274,7 @@
   "45b5af3a3b1f25a6": "Bu kılavuzdan sonra yeni değişiklikler var",
   "2038a9d827f53f5e": "Önceki kılavuzu okuyabilir veya en son değişiklikler için yeniden yazabilirsiniz.",
   "ebb735b9586017cf": "Değişikliği kod alıntıları ve daha yakından incelenmesi gereken noktaları açıklayan notlarla adım adım inceleyin.",
-  "c91c01fe3601b4bb": "Rehber yaz",
+  "c91c01fe3601b4bb": "Kılavuz yaz",
   "bd6c96d9e7947515": "Yeni dal",
   "b78bd271936438f2": "Dalı oluştur ve checkout yap",
   "fda9516fa4e612a9": "Worktree oluştur",
@@ -4522,7 +4522,7 @@
   ],
   "dd51c3de69b95eeb": [
     ["organization"],
-    " kuruluşunun ilkesi, proje worktree düzeni komutlarına izin vermiyor."
+    " politikası proje worktree düzeni komutlarına izin vermiyor."
   ],
   "5d32a2f2dc3fa825": "Varsayılanı kullan",
   "9166fb07e13f1ba7": "Geri döndüğünüzde",
@@ -4645,11 +4645,11 @@
       "turns",
       "plural",
       {
-        "one": [["turns"], " yakın tarihli tur"],
-        "other": [["turns"], " yakın tarihli tur"]
+        "one": ["Son ", ["turns"], " turun ana hatları"],
+        "other": ["Son ", ["turns"], " turun ana hatları"]
       }
     ],
-    " için özet; ",
+    "; ",
     [
       "textTurns",
       "plural",
@@ -4747,13 +4747,13 @@
   "3a6f11d4be6c0bfe": [
     "Oturumlarını buradan okuyabilmek için ",
     ["via"],
-    " ortamında Ayarlar → Ortamlar bölümünden yeniden bağlayın."
+    " ortamında Ayarlar → Bağlantılar bölümünden yeniden bağlayın."
   ],
   "47719334d5ef34c0": [["via"], " ile ", ["label"], " arasındaki bağlantının süresi doldu"],
   "35cbc86f31fe3919": [
     "Yeni bir eşleştirme kodu kullanarak ",
     ["via"],
-    " ortamında Ayarlar → Ortamlar bölümünden yeniden bağlayın."
+    " ortamında Ayarlar → Bağlantılar bölümünden yeniden bağlayın."
   ],
   "f77fafdba4d1a4d0": [["label"], " okuma isteğini reddetti"],
   "0d6574bb41b3c877": ["Bu oturum artık ", ["label"], " üzerinde değil"],
@@ -5563,8 +5563,8 @@
       "count",
       "plural",
       {
-        "one": [["count"], " pull request izlenmeyi bıraktı"],
-        "other": [["count"], " pull request izlenmeyi bıraktı"]
+        "one": [["count"], " pull request'in izlenmesi bırakıldı"],
+        "other": [["count"], " pull request'in izlenmesi bırakıldı"]
       }
     ]
   ],
@@ -5573,8 +5573,8 @@
       "count",
       "plural",
       {
-        "one": [["count"], " pull request izlenmeyi bırakmaya çalışıldı"],
-        "other": [["count"], " pull request izlenmeyi bırakmaya çalışıldı"]
+        "one": [["count"], " pull request'in izlenmesi bırakılmaya çalışıldı"],
+        "other": [["count"], " pull request'in izlenmesi bırakılmaya çalışıldı"]
       }
     ]
   ],
@@ -6624,9 +6624,9 @@
               "other": [["threads"], " oturuma"]
             }
           ],
-          " ek gönderme ",
+          " ",
           ["count"],
-          " kez istenmeye çalışıldı"
+          " kez ek gönderilmeye çalışıldı"
         ],
         "other": [
           [
@@ -6637,9 +6637,9 @@
               "other": [["threads"], " oturuma"]
             }
           ],
-          " ek gönderme ",
+          " ",
           ["count"],
-          " kez istenmeye çalışıldı"
+          " kez ek gönderilmeye çalışıldı"
         ]
       }
     ]
@@ -6876,8 +6876,8 @@
       "count",
       "plural",
       {
-        "=1": "pull request arandı",
-        "other": ["pull request ", ["count"], " kez arandı"]
+        "=1": "Pull request'ler arandı",
+        "other": ["Pull request'ler ", ["count"], " kez arandı"]
       }
     ]
   ],
@@ -6886,8 +6886,8 @@
       "count",
       "plural",
       {
-        "=1": "pull request aramayı denedi",
-        "other": ["pull request aramayı ", ["count"], " kez denedi"]
+        "=1": "Pull request'ler aranmaya çalışıldı",
+        "other": ["Pull request'ler ", ["count"], " kez aranmaya çalışıldı"]
       }
     ]
   ],
@@ -7110,7 +7110,7 @@
   "cfa883244b228f98": "Proje simgesi",
   "5ddfcfbf50681002": "Dal ve worktree",
   "5f4b5c713e83e97f": "Çalışan terminaller",
-  "cf8ae88059c0f90f": "pull request",
+  "cf8ae88059c0f90f": "Pull request",
   "aa9d6b9fc5e5238a": "Bağlantılı issue'lar",
   "f6ee86dff72ea9ff": "Sağlayıcı",
   "bbb06b41a032f146": "Çalışan alt ajanlar",
@@ -7344,7 +7344,7 @@
   "d1e6755c9ba29266": [
     "Bu adres, zaten kayıtlı olan ",
     ["host"],
-    " ortamına ait olduğunu bildiriyor. Bunun yerine bu ortamın ayarlarından rota olarak ekleyin."
+    " ortamına ait olduğunu bildiriyor. Bunun yerine o ortamın ayarlarından rota olarak ekleyin."
   ],
   "dbd54874f8c4c135": "Rota sırası, kayıtlı rotaların her birini bir kez içermelidir.",
   "35ae3cbd471897be": [["connectionId"], " bağlantı profili bearer bağlantısı değil."],
@@ -7414,7 +7414,7 @@
   "c0f95819f7b40c4a": "Aktarma sunucusu kimliği doğrulanmış isteği reddetti.",
   "d97bd3895f42af39": "Aktarma sunucusu süresi dolmuş ortam bağlantısı kanıtını reddetti.",
   "ef1c3cc4ca798ef0": ["Aktarma sunucusu ortam bağlantısı kanıtını reddetti (", ["reason"], ")."],
-  "f1d9007e232392b0": "Bu ortam için etkin bir aktarma sunucusu bağlantısı yok. T3 Connect kaydı silindiyse o bilgisayarda yeniden bağlayın.",
+  "f1d9007e232392b0": "Bu ortam için etkin bir aktarma sunucusu bağlantısı yok. T3 Connect kaydı silindiyse o makinede yeniden bağlayın.",
   "8589743dd6d95593": "Ortamın T3 Connect tüneli hâlâ kuruluyor.",
   "7ce2293d65777d54": "Bu ortam yalnızca ajan etkinliğini yayınlamak için bağlı olduğundan bağlantı kabul edemez. O bilgisayarda Ayarlar > Paylaşım ve erişim bölümünü açıp T3 Connect'i etkinleştirin.",
   "0185144978496216": ["Aktarma sunucusu ortam bağlantı isteğini reddetti (", ["reason"], ")."],
@@ -7461,7 +7461,7 @@
   "9aaa21da01497d8d": "Uzun süre çevrimdışı kaldığından T3 Connect tüneli kaldırıldı. Yeniden bağlanmak için o bilgisayarda T3 Code'u başlatıp en son sürüme güncelleyin.",
   "2047a3b7ca77f365": "Aktarma sunucusu için DPoP kanıt anahtarı yüklenemedi.",
   "9516251633488486": "Aktarma sunucusuyla DPoP erişim tokenı değişimi zaman aşımına uğradı.",
-  "1860144bdea16f13": "Aktarma sunucusundaki ortamlar listelenirken zaman aşımına uğrandı.",
+  "1860144bdea16f13": "Aktarma sunucusundaki ortamları listeleme işlemi zaman aşımına uğradı.",
   "0f01679cbd70c2eb": "Aktarma istemcisine bağlı cihazlar listelenirken zaman aşımı oldu.",
   "0337e93cb6c39f61": "Ortamı aktarma sunucusuna bağlamak için gereken doğrulama isteği zaman aşımına uğradı.",
   "3632768b95354f46": "Ortamı aktarma sunucusuna bağlama işlemi zaman aşımına uğradı.",
@@ -7885,7 +7885,7 @@
     " güncellemesi sona erdi."
   ],
   "a21dc78925a16ea3": "Masaüstü uygulaması, hazırlanan güncellemeyi yüklemeden yeniden çalışmaya başladı.",
-  "a39fc2719a7760d6": ["t3@", ["version"], " güncellemesi commit edildi."],
+  "a39fc2719a7760d6": ["t3@", ["version"], " güncellemesi uygulandı."],
   "94a4108f41bb9fa7": ["t3@", ["version"], " güncellemesi geri alındı."],
   "b0e78051d0f50f7d": ["t3@", ["version"], " güncellemesi başarısız oldu."],
   "271334d88b8554f9": "Sunucu güncellemesi başarısız oldu.",
@@ -8048,7 +8048,7 @@
   "40dd065b753f5977": "Bir izleyici çalıştırılıyor",
   "e108919aa88baf5d": "Bir arka plan görevi bekleniyor",
   "dfc487f83a7aa517": "Bir arka plan görevi çalıştırılıyor",
-  "d76439d85a38e5fe": "Hedef izleniyor",
+  "d76439d85a38e5fe": "Hedef üzerinde çalışılıyor",
   "1a1e09aebc2abf9c": "Hedef duraklatıldı",
   "d65b72af52d06bad": "Hedef engellendi",
   "756cd5b9680a8ab3": "Hedef kullanım sınırına ulaştı",
@@ -8595,17 +8595,22 @@
       "status",
       "select",
       {
-        "completed": [["changeRequest"], " #", ["number"], " izlenmesi durduruldu"],
+        "completed": [["changeRequest"], " #", ["number"], " için izleme durduruldu"],
         "declined": [
           ["changeRequest"],
           " #",
           ["number"],
-          " izlenmesini durdurma isteği reddedildi"
+          " için izlemeyi durdurma isteği reddedildi"
         ],
-        "failed": [["changeRequest"], " #", ["number"], " izlenmesi durdurulamadı"],
-        "inProgress": [["changeRequest"], " #", ["number"], " izlenmesi bırakılıyor"],
-        "other": [["changeRequest"], " #", ["number"], " izlenmesi bırakılıyor"],
-        "stopped": [["changeRequest"], " #", ["number"], " izlenmesini durdurma işlemi durduruldu"]
+        "failed": [["changeRequest"], " #", ["number"], " için izleme durdurulamadı"],
+        "inProgress": [["changeRequest"], " #", ["number"], " için izleme durduruluyor"],
+        "other": [["changeRequest"], " #", ["number"], " için izleme durduruluyor"],
+        "stopped": [
+          ["changeRequest"],
+          " #",
+          ["number"],
+          " için izlemeyi durdurma işlemi durduruldu"
+        ]
       }
     ]
   ],
@@ -8642,12 +8647,12 @@
       "status",
       "select",
       {
-        "completed": "pull request'ler arandı",
-        "declined": "pull request araması reddedildi",
-        "failed": "pull request'ler aranamadı",
-        "inProgress": "pull request'ler aranıyor",
-        "other": "pull request'ler aranıyor",
-        "stopped": "pull request araması durduruldu"
+        "completed": "Pull request'ler arandı",
+        "declined": "Pull request araması reddedildi",
+        "failed": "Pull request'ler aranamadı",
+        "inProgress": "Pull request'ler aranıyor",
+        "other": "Pull request'ler aranıyor",
+        "stopped": "Pull request araması durduruldu"
       }
     ]
   ],
@@ -8880,12 +8885,12 @@
       "status",
       "select",
       {
-        "completed": "Bir sır istendi",
-        "declined": "Sır isteme isteği reddedildi",
-        "failed": "Bir sır istenemedi",
-        "inProgress": "Bir sır isteniyor",
-        "other": "Bir sır isteniyor",
-        "stopped": "Sır isteme durduruldu"
+        "completed": "Bir gizli bilgi istendi",
+        "declined": "Gizli bilgi isteme talebi reddedildi",
+        "failed": "Gizli bilgi istenemedi",
+        "inProgress": "Gizli bilgi isteniyor",
+        "other": "Gizli bilgi isteniyor",
+        "stopped": "Gizli bilgi isteme durduruldu"
       }
     ]
   ],
@@ -10038,9 +10043,9 @@
     ]
   ],
   "e9425ec49c42b470": "Akıl yürütme",
-  "547f96861c267f10": "Dosya oku",
+  "547f96861c267f10": "Dosya okundu",
   "7e2c9d593ebbeb07": [["path"], " +", ["count"], " daha"],
-  "571efb12978c1c17": ["Bağlam, ", ["age"], " süre boşta kaldıktan sonra sıkıştırıldı"],
+  "571efb12978c1c17": ["Bağlam, ", ["age"], " boşta kaldıktan sonra sıkıştırıldı"],
   "812f4df4864ba0f4": "Komut",
   "2f7cc468e7ae06d8": [["fileName"], " değiştirildi"],
   "d4471bc42477dbff": "Web'de arama yapıldı",
@@ -10092,7 +10097,7 @@
   "1a1d465c97518165": "Ortam ayarlarını değiştirin",
   "246548713fddbef9": "Ortam tercihlerini ve tuş atamalarını düzenleyin.",
   "50313f4fcf8196cb": "Sağlayıcıları yönetin",
-  "500858aa642a94f8": "Sağlayıcıları ve kullanım kaynaklarını yapılandırın, yükleyin, oturum açın ve güncelleyin.",
+  "500858aa642a94f8": "Sağlayıcıları ve kullanım kaynaklarını yapılandırın, yükleyin, güncelleyin ve bunlarda oturum açın.",
   "e2a136edc524cf3a": "Ortamın bakımını yapın",
   "2f203d694df1d443": "Sunucuyu güncelleyin ve ortam süreçlerini denetleyin.",
   "3784848cc2c6116c": "Önizlemeleri denetleyin",
@@ -10103,7 +10108,7 @@
   "35a2947ad2c83f4d": "Mevcut terminal çıktısını ve durumunu okuyun.",
   "de704e778acd2c95": "Terminalleri kullanın",
   "ee4e0ab2332a0cc5": "Terminaller oluşturun ve çalışan kabuklara girdi gönderin.",
-  "54c8274338c255ec": "Kaynak kod yönetimini değiştirin",
+  "54c8274338c255ec": "Kaynak kod yönetiminde değişiklik yapın",
   "f66e29b8b0fff02b": "Commit oluşturun, push yapın, dalları ve depoları yönetin, pull request'leri değiştirin.",
   "1d97fd51ea7cfe62": "Dosyaları okuyun",
   "58d242340f308726": "Ana makinedeki dosyalara göz atın, çalışma alanlarında arama yapın ve yerel değişiklikleri inceleyin.",
@@ -10118,7 +10123,7 @@
   "c4753af3e09f2b90": "Aktarma sunucusunu yönet",
   "33b60e0f1fb5dd0a": "Aktarma sunucusu tercihlerini güncelleyin veya T3 Connect bağlantısını kaldırın.",
   "131302c65dab486f": "Aktarma sunucusunu yapılandır (yönetici)",
-  "e1b7c11173f4c01a": "Güvenilir eşleştirme kimlik bilgisi sağlayıcısı da dahil olmak üzere T3 Connect'i kurun veya değiştirin.",
+  "e1b7c11173f4c01a": "Güvenilir eşleştirme kimlik bilgisi vericisi de dahil olmak üzere T3 Connect'i kurun veya değiştirin.",
   "b71c623f6b725126": "Bu oturumun izinlerini görüntülemek için bu ortama bağlanın.",
   "e15223b5e89cdd51": "Bu ortam oturumunuzu kabul etmedi. Yeniden denemek için tekrar bağlanın.",
   "599f8a0035749616": "İzinleriniz doğrulanamadı. Otomatik olarak yeniden deneniyor.",
@@ -10194,7 +10199,7 @@
   "d68199399de71451": "Zamanlanmış görevleri listele",
   "40c8e225eed10ca7": "Zamanlanmış bir görevi güncelle",
   "0e50139ae52e8574": "Zamanlanmış bir görevi sil",
-  "426e688beafeafb5": "Bir gizli bilgi iste",
+  "426e688beafeafb5": "Gizli bir bilgi iste",
   "65c6ae1b8c479bd9": "T3 oturumları oluştur",
   "0bf893cf81f4d690": "Bir T3 oturumu başlat",
   "991645bf3b64de7e": "T3 oturumlarını listele",
@@ -10295,12 +10300,12 @@
   "406c5498b85143cb": ["Beceri: ", ["name"]],
   "0a8819ea096ec814": [["query"], ", ", ["target"], " içinde arandı"],
   "e7b09b2e4c6c3bf5": [["glob"], " desenine uyan dosyalar ", ["target"], " içinde arandı"],
-  "dc0e44a1bcde38ca": [["glob"], " eşleşmeli dosyalar arandı"],
+  "dc0e44a1bcde38ca": [["glob"], " desenine uyan dosyalar arandı"],
   "2decd7b55c7e3ff2": [["query"], " arandı"],
   "e5019e8ccbb2fe6d": [["target"], " içinde arandı"],
   "68a6002c522ab033": ["Dosya okundu, ayrıca ", ["count"], " dosya"],
   "27b24e3e8eaada60": [["path"], " okundu, ayrıca ", ["count"], " dosya"],
-  "1eda8f0046341481": [["path"], " dosyasını oku"],
+  "1eda8f0046341481": [["path"], " okundu"],
   "730cbd27813906fc": [
     [
       "count",
@@ -10632,7 +10637,7 @@
   "e3c66e03f487e479": "URL'yi kopyala",
   "bfea4e1c08096661": "Video kaydediliyor…",
   "185e40f146327a75": "Görsel kaydediliyor…",
-  "e08b80d1dd34d864": "ref'ler yüklenemedi.",
+  "e08b80d1dd34d864": "Ref'ler yüklenemedi.",
   "ee22957b5fbb641a": "Bu bağlantı ana makinedeki dosyaları arayamıyor.",
   "7ecfc36e54bf413d": "Bu mesaj zaten işlenmeye başladı. Düzenlediğiniz metin mesaj alanına geri alındı.",
   "0bb45e49433354bd": "Bu mesaj işlenmeye başladığı için düzenleme kaydedilmedi.",
@@ -12311,7 +12316,7 @@
   "6229a06c98d4204f": "Aynı yükseklik",
   "7d87cf28496f22d7": "Tek satır",
   "c47dc3908b63dd1e": "İki satıra kaydır",
-  "e829707b333ba513": [["item"], " olarak göster"],
+  "e829707b333ba513": [["item"], " öğesini şu şekilde göster"],
   "7eb7d22f232d5a47": ["Gizle: ", ["item"]],
   "8fad9df87dfc16db": "Model veya dil ara",
   "840f960ceb691cbb": "Sesi yazıya dönüştürme modelleri ekranını kapat",
@@ -12494,7 +12499,7 @@
   "fc316c5cb7f4a88f": [["environmentLabel"], " ortamına bağlanılamadı: ", ["connectionError"]],
   "a30f05c0c2a88f23": [["environmentLabel"], " ortamına bağlanılamadı"],
   "0e1985c09057bc8d": [["environmentLabel"], " ortamı bağlı değil"],
-  "47d48991411b7be7": "Geçerli oturumu koru",
+  "47d48991411b7be7": "Geçerli ajan oturumunu koru",
   "c3b53d05717c10dd": "Kaynak kod yönetimi",
   "62ded9fcbceb5b7b": [["name"], " (misafir)"],
   "f857fb59247dda45": "Bu oturum başka bir makineye taşınsın mı?",
@@ -12564,7 +12569,7 @@
   ],
   "5d3da5cb08b16c80": ["Çıktı yüklenemedi: ", ["error"]],
   "e9f53146af220eef": "Etkileşim için bağlanın",
-  "46825d7858411a48": ["Bu cihazdan ", ["label"], " hedefine erişilemiyor"],
+  "46825d7858411a48": ["Bu cihazdan erişilemiyor: ", ["label"]],
   "0014ce0aaf1bd68a": "Salt okunur",
   "048b8a737af895ac": "Bu oturumda henüz bir şey yok.",
   "d148218513d9950a": "Bağlı olduğu bir ağa, örneğin Tailscale ağına katılın ve yeniden deneyin. Bu arada burada okumaya devam edebilirsiniz.",
@@ -12590,12 +12595,11 @@
   ],
   "e8235ebb43ad7228": "Makinede bağlantı oluşturun: Ayarlar → Paylaşım ve erişim → Yetkili istemciler → Bağlantı oluştur. Ardından kodu buraya yapıştırın.",
   "328711cef53afae8": [
-    "Şurada bir bağlantı oluşturun: ",
     {
       "i": 1,
       "v": "v"
     },
-    ": Ayarlar → Paylaşım ve erişim → Yetkili istemciler → Bağlantı oluştur; ardından kodunu buraya yapıştırın."
+    " üzerinde bir bağlantı oluşturun: Ayarlar → Paylaşım ve erişim → Yetkili istemciler → Bağlantı oluştur. Ardından kodu buraya yapıştırın."
   ],
   "f4df93b2da86737f": "Buradaki ajanın diğer makinedeki yetkileri, bu makinede kendi modunun izin verdiği yetkilerle sınırlıdır. Diğer makinede başlattığı oturumlar, o ortamın mevcut oturumlarını, projelerini veya ayarlarını değiştiremez.",
   "182f9f0359f6e72d": [["denial"], " Devam etmek için bu oturumun modunu değiştirin."],
@@ -12866,7 +12870,7 @@
   "6ca37631ec036fbf": "Taslağı yeni görevin mesaj alanında açar. Silmek için sola kaydırın.",
   "2e185af8a72e4ed3": "Ortam yeniden bağlandığında gönderilir. Görevi düzenlemek için açar. Silmek için sola kaydırın.",
   "acc03b4574ee55a1": "Bekliyor",
-  "8006e6f0f5eca085": [["key"], " kodlu sorunu aç"],
+  "8006e6f0f5eca085": ["Issue'yu aç: ", ["key"]],
   "aa39617918698ec0": [
     [
       "count",
@@ -13073,7 +13077,7 @@
   "5576fbfe6ee82d77": "Oturumlar yükleniyor…",
   "234faf7d865dd9e7": "Oturum mesajları aranamadı",
   "de4527462589ccca": [["project"], " projesinde oturum yok"],
-  "660cc8dae49b790d": "Sıradaki mesaj gönderilemedi",
+  "660cc8dae49b790d": "Kuyruktaki mesaj gönderilemedi",
   "5d10a3131a8d5949": "Otomasyon",
   "4fb2612d7b539d95": "Kuyruk devam ettirilemedi",
   "88fd7892a67d9bac": "Bu mesajı düzenlemek için mesaj alanında açar",
@@ -13611,8 +13615,8 @@
       "count",
       "plural",
       {
-        "one": [["count"], " depo worktree"],
-        "other": [["count"], " depo worktree"]
+        "one": [["count"], " depo worktree’si"],
+        "other": [["count"], " depo worktree’si"]
       }
     ]
   ],
@@ -13650,7 +13654,7 @@
   ],
   "dc702d4d869058ac": [["name"], " eklenemedi"],
   "649cf2b56d20bc6c": "Depolar, bu oturumda değişiklik yapıldığında burada görünür.",
-  "712008dc3d24f18f": "Bu oturumda henüz depo worktree yok.",
+  "712008dc3d24f18f": "Bu oturumda henüz depo worktree'si yok.",
   "c40dd083ef2241c1": "Daha az göster",
   "97979066245a093e": [["count"], " tane daha göster"],
   "969c326dfa29e816": "Diğer depolar…",
